@@ -23,8 +23,10 @@ Coordinate-free geometry of the intrinsic quantum geometric tensor
   `4 (g(V, V) g(W, W) - g(V, W)²) = Ω(V, W)²` for every rank-1 orthogonal
   projector in `ℂ²` and every pair of Hermitian tangents (coordinate-free);
 * `qgt_strict_pos_dim_three`: strict positivity `Ω² < 4 det g` for a rank-1
-  orthogonal projector in `ℂ³`, proving `d ≥ 3` is necessary for a positive
-  QGT determinant residual;
+  orthogonal projector in `ℂ³`; with `qgt_rankOne_fin2_saturation` (the `ℂ²`
+  case saturates) and the elementary `Fin 1` case (where `trace P = 1` and
+  tangency force `V = W = 0`), `d = 3` is the first dimension admitting a
+  positive QGT determinant residual on rank-1 projectors;
 * `pauli_spherical_qgt_saturation`: specialization to the spherical Pauli
   projector connecting `qgt` directly to `curvatureDensity θ = sin θ / 2`.
 -/
@@ -46,7 +48,9 @@ def qgt (P V W : Matrix n n ℂ) : ℂ := Matrix.trace (P * V * W)
 /-- The quantum metric `g_P(V, W) = Re Q_P(V, W)`. -/
 noncomputable def qgtMetric (P V W : Matrix n n ℂ) : ℝ := (qgt P V W).re
 
-/-- The Berry curvature `Ω_P(V, W) = 2 Im Q_P(V, W)`. -/
+/-- The signed curvature coordinate `Ω_P(V, W) = 2 Im Q_P(V, W)`.
+For an orthogonal projector and Hermitian `V, W`, this is minus the matrix Berry
+curvature `i Tr(P[V,W])`. -/
 noncomputable def qgtCurvature (P V W : Matrix n n ℂ) : ℝ := 2 * (qgt P V W).im
 
 lemma conjTranspose_eq_of_isStarProjection {P : Matrix n n ℂ} (hP : IsStarProjection P) :
@@ -234,7 +238,7 @@ theorem qgtMetric_unitary_conj [DecidableEq n] {U : Matrix n n ℂ} (hU : Uᴴ *
   unfold qgtMetric
   rw [qgt_unitary_conj hU]
 
-/-- Unitary conjugation leaves the Berry curvature invariant. -/
+/-- Unitary conjugation leaves the signed curvature coordinate invariant. -/
 theorem qgtCurvature_unitary_conj [DecidableEq n] {U : Matrix n n ℂ} (hU : Uᴴ * U = 1)
     (P V W : Matrix n n ℂ) :
     qgtCurvature (U * P * Uᴴ) (U * V * Uᴴ) (U * W * Uᴴ) = qgtCurvature P V W := by
@@ -467,9 +471,11 @@ def tang3W : Matrix (Fin 3) (Fin 3) ℂ :=
   Matrix.of fun i j => if (i = 0 ∧ j = 2) ∨ (i = 2 ∧ j = 0) then 1 else 0
 
 /-- Strict positivity in `d = 3`: there exists a rank-1 orthogonal projector in `ℂ³`
-and Hermitian tangent variations with `4 (g_VV g_WW - g_VW²) > Ω_VW²`. Together with
-`qgt_rankOne_fin2_saturation`, this proves `d ≥ 3` is strictly necessary for a
-positive QGT determinant residual on rank-1 projectors. -/
+and Hermitian tangent variations with `4 (g_VV g_WW - g_VW²) > Ω_VW²`. With
+`qgt_rankOne_fin2_saturation` (the `ℂ²` case saturates) and the elementary `Fin 1`
+case (where `trace P = 1` and tangency force `V = W = 0`), this identifies `d = 3`
+as the first dimension admitting a positive QGT determinant residual on rank-1
+projectors. -/
 theorem qgt_strict_pos_dim_three :
     ∃ (P V W : Matrix (Fin 3) (Fin 3) ℂ),
       IsStarProjection P ∧ Matrix.trace P = 1 ∧

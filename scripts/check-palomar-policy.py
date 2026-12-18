@@ -35,6 +35,10 @@ def code_only(text: str) -> str:
             i = n if j < 0 else j
         elif text[i] == '"':
             in_str = True; i += 1
+        elif text[i] == "'" and i + 3 < n and text[i+1] == '\\' and text[i+3] == "'":
+            i += 4
+        elif text[i] == "'" and i + 2 < n and text[i+2] == "'":
+            i += 3
         else:
             out.append(text[i]); i += 1
     return ''.join(out)
@@ -74,27 +78,27 @@ for dirpath, dirnames, filenames in os.walk(ROOT, followlinks=False):
             if len(lines) > 10000:
                 failures.append(f"{relp}: {len(lines)} lines > 10000")
             stripped = code_only(text)
+            if re.search(r'\bs!"', text):
+                failures.append(f"{relp}: interpolated string literal is not allowed")
             if relp == Path('Challenge.lean'):
                 if len(lines) > 300:
                     failures.append(f"Challenge.lean: {len(lines)} lines > 300 target")
                 if len(lines) > 1000 or len(data) > 102400:
                     failures.append("Challenge.lean: exceeds hard 1000-line/100KiB cap")
-                for lineno, line in enumerate(lines, 1):
-                    s = line.strip()
-                    if s.startswith(('import ', 'public import ')):
-                        mod = s.split('import', 1)[1].strip()
-                        if mod.startswith(('GeometricFlux', 'Challenge', 'Solution')):
-                            failures.append(f"Challenge.lean:{lineno}: non-Mathlib import {mod!r}")
-                for tok in ['native_decide', 'set_option', 'maxHeartbeats']:
+                for m in re.finditer(r'\b(?:public\s+)?import\s+([A-Za-z0-9_.]+)', stripped):
+                    mod = m.group(1)
+                    if not (mod == 'Mathlib' or mod.startswith('Mathlib.')):
+                        failures.append(f"Challenge.lean: non-Mathlib import {mod!r}")
+                for tok in ['native_decide', 'set_option', 'maxHeartbeats', 'sorryAx']:
                     if re.search(rf'\b{re.escape(tok)}\b', stripped):
                         failures.append(f"Challenge.lean: forbidden token {tok}")
-                if re.search(r'^\s*axiom\b', stripped, re.M):
+                if re.search(r'\baxiom\b', stripped):
                     failures.append("Challenge.lean: axiom declaration")
             else:
-                for tok in ['sorry', 'admit', 'native_decide', 'set_option', 'maxHeartbeats']:
+                for tok in ['sorry', 'admit', 'native_decide', 'set_option', 'maxHeartbeats', 'sorryAx']:
                     if re.search(rf'\b{re.escape(tok)}\b', stripped):
                         failures.append(f"{relp}: forbidden token {tok}")
-                if re.search(r'^\s*axiom\b', stripped, re.M):
+                if re.search(r'\baxiom\b', stripped):
                     failures.append(f"{relp}: axiom declaration")
 
 # Metadata & sync checks
@@ -103,6 +107,9 @@ yaml_path = ROOT / "formalization.yaml"
 lic_path = ROOT / "LICENSE"
 readme_path = ROOT / "README.md"
 
+for req in ("Challenge.lean", "Solution.lean", "README.md", "PROVENANCE.md"):
+    if not (ROOT / req).exists():
+        failures.append(f"{req}: missing")
 if not lic_path.exists():
     failures.append("LICENSE: missing")
 if not comp_path.exists():
@@ -116,6 +123,10 @@ if comp_path.exists() and yaml_path.exists():
     comp_defs = comp.get("definition_names", [])
     comp_axioms = set(comp.get("permitted_axioms", []))
 
+    if not comp_theorems:
+        failures.append("comparator.json: empty theorem_names")
+    if comp.get("enable_nanoda") is not True:
+        failures.append("comparator.json: enable_nanoda is not true")
     if len(comp_theorems) != len(set(comp_theorems)):
         failures.append("comparator.json: duplicate entries in theorem_names")
     if len(comp_defs) != len(set(comp_defs)):
@@ -131,7 +142,9 @@ if comp_path.exists() and yaml_path.exists():
     elif lic_path.exists():
         lic_id = m_lic.group(1)
         lic_body = lic_path.read_text(encoding="utf-8")
-        if lic_id == "MIT" and "MIT License" not in lic_body:
+        if lic_id != "MIT":
+            failures.append(f"LICENSE: project.license is {lic_id!r}, expected MIT")
+        elif "MIT License" not in lic_body:
             failures.append("LICENSE: does not match project.license MIT")
 
     # Check status.axioms and status.main_results declarations
@@ -142,6 +155,31 @@ if comp_path.exists() and yaml_path.exists():
         status_axioms = set(re.findall(r'"([^"]+)"', m_status_ax.group(1)))
         if status_axioms != comp_axioms:
             failures.append(f"formalization.yaml: status.axioms {sorted(status_axioms)} != comparator.json permitted_axioms {sorted(comp_axioms)}")
+
+    try:
+        import yaml as _yaml
+    except Exception:
+        _yaml = None
+    if _yaml is not None:
+        try:
+            ydata = _yaml.safe_load(yaml_text)
+            mrs = ydata.get('status', {}).get('main_results', [])
+            if not isinstance(mrs, list) or not mrs:
+                failures.append("formalization.yaml: status.main_results is missing or empty")
+            else:
+                for ent in mrs:
+                    if ent.get('declaration') not in comp_theorems:
+                        failures.append(f"formalization.yaml: main_results entry {ent.get('declaration')!r} not in comparator.json")
+                    if ent.get('sorry_count') != 0:
+                        failures.append(f"formalization.yaml: {ent.get('declaration')} sorry_count != 0")
+                    if set(ent.get('axioms', [])) - STANDARD_AXIOMS:
+                        failures.append(f"formalization.yaml: {ent.get('declaration')} has non-standard axioms")
+            al = ydata.get('alignment', {}).get('statements', [])
+            al_names = [e.get('lean') for e in al] if isinstance(al, list) else []
+            if set(al_names) != set(comp_theorems):
+                failures.append("formalization.yaml: alignment.statements does not match comparator.json theorem names")
+        except Exception as exc:
+            failures.append(f"formalization.yaml: parse error {exc}")
 
     yaml_decls = re.findall(r'^\s*-\s*declaration:\s*"([^"]+)"', yaml_text, re.M)
     if len(yaml_decls) != len(set(yaml_decls)):
@@ -159,6 +197,31 @@ if comp_path.exists() and yaml_path.exists():
                 short = full_name.rsplit(".", 1)[-1]
                 if not re.search(rf'\b(?:theorem|lemma|def|noncomputable\s+def|abbrev)\s+{re.escape(short)}\b', stripped):
                     failures.append(f"{fname}: missing declaration `{short}` listed in comparator.json")
+
+# Library import-graph rules: root aggregator covers every module transitively;
+# no library module imports the root.
+def module_name_of(relp: str) -> str:
+    return relp[:-5].replace('/', '.')
+
+pkg_modules = {module_name_of(str(p.relative_to(ROOT))): p for p in (ROOT / 'GeometricFlux').rglob('*.lean')}
+if 'GeometricFlux.lean' in lean_texts and pkg_modules:
+    graph = {}
+    for mn, p in pkg_modules.items():
+        body = code_only(p.read_text(encoding='utf-8'))
+        graph[mn] = re.findall(r'\b(?:public\s+)?import\s+([A-Za-z0-9_.]+)', body)
+        if 'GeometricFlux' in graph[mn]:
+            failures.append(f"{p.relative_to(ROOT)}: imports the library root GeometricFlux")
+    root_imports = re.findall(r'\b(?:public\s+)?import\s+([A-Za-z0-9_.]+)', code_only(lean_texts['GeometricFlux.lean']))
+    seen = set()
+    stack = list(root_imports)
+    while stack:
+        m = stack.pop()
+        if m in seen: continue
+        seen.add(m)
+        stack.extend(graph.get(m, []))
+    for mn, p in sorted(pkg_modules.items()):
+        if mn not in seen:
+            failures.append(f"GeometricFlux.lean: root aggregator does not import {mn} (directly or transitively)")
 
 if readme_path.exists():
     rtext = readme_path.read_text(encoding="utf-8")

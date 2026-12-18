@@ -1,11 +1,14 @@
 module
 
+-- Importing all of `Mathlib` first gives `Solution.lean` the same ambient
+-- instance environment as `Challenge.lean` (which imports all of Mathlib), so
+-- elaborated statements are syntactically identical for the Palomar
+-- Comparator. This covers both the `NormedCommRing ℂ` instance (previously
+-- aligned by `Mathlib.Analysis.CStarAlgebra.Classes`, kept below) and the
+-- `ContinuousSMul ℝ ℝ` instance inside `HasDerivAt`.
+public import Mathlib
 public import GeometricFlux.Pauli.Core
 public import Mathlib.Analysis.Complex.Trigonometric
--- `Challenge.lean` imports all of Mathlib, where the `CommCStarAlgebra ℂ`
--- instance takes priority when synthesizing `NormedCommRing ℂ`; importing
--- this module keeps elaborated statements syntactically identical for the
--- Palomar Comparator.
 public import Mathlib.Analysis.CStarAlgebra.Classes
 public import GeometricFlux.SphericalAnalysis
 public import GeometricFlux.SphericalCurvature
@@ -515,6 +518,16 @@ theorem normalizedFlux_twisted_eq_windingNumber (n : ℤ) (θ₀ : ℝ) :
       (AddCircle.windingNumber (.of (.mk (twistedTransitionAngleLoop n))) : ℝ) := by
   exact GeometricFlux.CurvatureWinding.normalizedFlux_twisted_eq_windingNumber n θ₀
 
+theorem structural_curvature_winding_correspondence_degree_one (θ₀ : ℝ) :
+    sphericalFlux curvatureDensity =
+        (∫ φ in (0 : ℝ)..(2 * Real.pi),
+          (connection (north θ₀) φ - connection (south θ₀) φ)) ∧
+      (∫ φ in (0 : ℝ)..(2 * Real.pi),
+          (connection (north θ₀) φ - connection (south θ₀) φ)) =
+        2 * Real.pi *
+          (AddCircle.windingNumber (.of (.mk (transitionAngleLoop (2 * Real.pi)))) : ℝ) := by
+  exact GeometricFlux.CurvatureWinding.structural_curvature_winding_correspondence_degree_one θ₀
+
 theorem sphericalFlux_eq_equatorial_integral :
     sphericalFlux curvatureDensity =
       ∫ φ in (0 : ℝ)..(2 * Real.pi),
@@ -560,13 +573,155 @@ theorem spherical_curvature_from_connection (θ φ : ℝ) :
   rw [hφ]
   exact GeometricFlux.CurvatureWindingCartan.spherical_curvature_from_connection θ φ
 
-/-! ### 7. Coordinate-free intrinsic quantum geometric tensor -/
+/-! ### 7. Pole obstruction, latitude-cut independence, and band-flux cancellation -/
 
-/-- The intrinsic quantum geometric tensor `Q_P(V, W) = Tr(P V W)`. -/
+def northCoefficient (θ : ℝ) : ℝ := (1 - Real.cos θ) / 2
+def southCoefficient (θ : ℝ) : ℝ := -(1 + Real.cos θ) / 2
+def complementCurvatureDensity (θ : ℝ) : ℝ := -curvatureDensity θ
+
+private theorem curvatureDensity_continuous : Continuous curvatureDensity := by
+  unfold curvatureDensity
+  exact Real.continuous_sin.div_const 2
+
+/-- Azimuthal-ansatz scope: no everywhere differentiable polar primitive of curvatureDensity has equal pole values. -/
+theorem no_global_regular_gauge :
+    ¬ ∃ a : ℝ → ℝ, (∀ θ, HasDerivAt a (curvatureDensity θ) θ) ∧ a 0 = a Real.pi := by
+  rintro ⟨a, ha, hpole⟩
+  have h := intervalIntegral.integral_eq_sub_of_hasDerivAt (fun x _ => ha x)
+    (curvatureDensity_continuous.intervalIntegrable 0 Real.pi)
+  have h1 : (∫ θ in (0 : ℝ)..Real.pi, curvatureDensity θ) = 1 :=
+    GeometricFlux.SphericalGeometry.integral_curvatureDensity
+  linarith
+
+private theorem northCoefficient_derivative (θ : ℝ) :
+    HasDerivAt northCoefficient (curvatureDensity θ) θ := by
+  have h := PauliEigenline.hasDerivAt_connection_north θ
+  have hf : northCoefficient = fun t => Berry.connectionRe (PauliEigenline.north t) 0 := by
+    funext t
+    exact (PauliEigenline.connection_north_half t 0).symm
+  rw [hf]
+  simpa [curvatureDensity] using h
+
+private theorem southCoefficient_derivative (θ : ℝ) :
+    HasDerivAt southCoefficient (curvatureDensity θ) θ := by
+  have hN := northCoefficient_derivative θ
+  have hsub := hN.sub_const (1 : ℝ)
+  have heq : southCoefficient = fun t => northCoefficient t - 1 := by
+    funext t
+    simp only [northCoefficient, southCoefficient]
+    ring
+  rw [heq]
+  simpa using hsub
+
+private theorem northCoefficient_zero : northCoefficient 0 = 0 := by
+  simp [northCoefficient]
+
+private theorem southCoefficient_pi : southCoefficient Real.pi = 0 := by
+  simp [southCoefficient]
+
+theorem flux_is_transition_jump (θ₀ : ℝ) :
+    (∫ θ in (0 : ℝ)..θ₀, curvatureDensity θ) + (∫ θ in θ₀..Real.pi, curvatureDensity θ) =
+      northCoefficient θ₀ - southCoefficient θ₀ := by
+  have hN := intervalIntegral.integral_eq_sub_of_hasDerivAt
+    (fun x _ => northCoefficient_derivative x) (curvatureDensity_continuous.intervalIntegrable 0 θ₀)
+  have hS := intervalIntegral.integral_eq_sub_of_hasDerivAt
+    (fun x _ => southCoefficient_derivative x) (curvatureDensity_continuous.intervalIntegrable θ₀ Real.pi)
+  rw [hN, hS, northCoefficient_zero, southCoefficient_pi]
+  ring
+
+theorem flux_one_at_every_cut (θ₀ : ℝ) :
+    (∫ θ in (0 : ℝ)..θ₀, curvatureDensity θ) + (∫ θ in θ₀..Real.pi, curvatureDensity θ) = 1 := by
+  rw [flux_is_transition_jump]
+  simp only [northCoefficient, southCoefficient]
+  ring
+
+private theorem matrixCurvature_compl {m : Type*} [Fintype m] [DecidableEq m]
+    (P D E : Matrix m m ℂ) :
+    matrixCurvature (1 - P) D E = - matrixCurvature P D E := by
+  unfold matrixCurvature
+  have htr : trace ((1 - P) * (D * E - E * D)) = -trace (P * (D * E - E * D)) := by
+    rw [sub_mul, one_mul, trace_sub]
+    have h0 : trace (D * E - E * D) = 0 := by
+      rw [trace_sub, Matrix.trace_mul_comm D E, sub_self]
+    rw [h0, zero_sub]
+  rw [htr]
+  ring
+
+private theorem deriv_one_sub_lowerProjector_apply {f : ℝ → Fin 3 → ℝ} {f' : Fin 3 → ℝ}
+    {x : ℝ} (hf : HasDerivAt f f' x) (i j : Fin 2) :
+    deriv (fun t => (1 - lowerProjector (f t)) i j) x = - projectorDeriv f' i j := by
+  have hP := GeometricFlux.Pauli.hasDerivAt_lowerProjector_apply hf i j
+  have hfun : (fun t => (1 - lowerProjector (f t)) i j)
+      = fun t => ((1 : Matrix (Fin 2) (Fin 2) ℂ) i j) - lowerProjector (f t) i j := by
+    funext t
+    rw [Matrix.sub_apply]
+  rw [hfun, deriv_const_sub]
+  have hEq : deriv (fun t => lowerProjector (f t) i j) x = projectorDeriv f' i j := hP.deriv
+  rw [hEq]
+
+theorem spherical_curvature_complement_from_derivatives (θ φ : ℝ) :
+    let V : Matrix (Fin 2) (Fin 2) ℂ := fun i j => deriv (fun t => (1 - lowerProjector (spherical t φ)) i j) θ
+    let W : Matrix (Fin 2) (Fin 2) ℂ := fun i j => deriv (fun t => (1 - lowerProjector (spherical θ t)) i j) φ
+    matrixCurvature (1 - lowerProjector (spherical θ φ)) V W = (complementCurvatureDensity θ : ℂ) := by
+  dsimp only
+  have hV : (fun i j => deriv (fun t => (1 - lowerProjector (spherical t φ)) i j) θ) =
+      - projectorDeriv (sphericalTheta θ φ) := by
+    ext i j
+    rw [Matrix.neg_apply]
+    exact deriv_one_sub_lowerProjector_apply
+      (GeometricFlux.SphericalGeometry.hasDerivAt_spherical_coordinates_theta θ φ) i j
+  have hφvec : sphericalPhi θ φ =
+      WithLp.ofLp (GeometricFlux.SphericalGeometry.azimuthalTangent θ φ) := by
+    funext i
+    fin_cases i <;> simp [sphericalPhi,
+      GeometricFlux.SphericalGeometry.azimuthalTangent, mul_neg, neg_mul]
+  have hW : (fun i j => deriv (fun t => (1 - lowerProjector (spherical θ t)) i j) φ) =
+      - projectorDeriv (sphericalPhi θ φ) := by
+    ext i j
+    rw [Matrix.neg_apply, hφvec]
+    exact deriv_one_sub_lowerProjector_apply
+      (GeometricFlux.SphericalGeometry.hasDerivAt_spherical_coordinates_phi θ φ) i j
+  rw [hV, hW]
+  have hneg : matrixCurvature (1 - lowerProjector (spherical θ φ))
+      (-projectorDeriv (sphericalTheta θ φ)) (-projectorDeriv (sphericalPhi θ φ))
+      = matrixCurvature (1 - lowerProjector (spherical θ φ))
+        (projectorDeriv (sphericalTheta θ φ)) (projectorDeriv (sphericalPhi θ φ)) := by
+    simp [matrixCurvature]
+  rw [hneg, matrixCurvature_compl, spherical_curvature θ φ]
+  unfold complementCurvatureDensity
+  push_cast
+  ring
+
+private theorem sphericalFlux_neg (f : ℝ → ℝ) : sphericalFlux (-f) = - sphericalFlux f := by
+  simp [sphericalFlux, Pi.neg_apply, intervalIntegral.integral_neg]
+
+theorem sphericalFlux_complementCurvatureDensity :
+    sphericalFlux complementCurvatureDensity = -(2 * Real.pi) := by
+  have h : complementCurvatureDensity = -curvatureDensity := by
+    funext θ
+    rfl
+  rw [h, sphericalFlux_neg, sphericalFlux_curvatureDensity]
+
+theorem normalizedFlux_complementCurvatureDensity :
+    normalizedFlux complementCurvatureDensity = -1 := by
+  rw [normalizedFlux, sphericalFlux_complementCurvatureDensity]
+  have hpi : (2 * Real.pi) ≠ 0 := by positivity
+  field_simp
+
+/-- Concrete lower/complement normalized coordinate fluxes cancel; not an abstract Chern-class statement. -/
+theorem total_chern_zero :
+    normalizedFlux curvatureDensity + normalizedFlux complementCurvatureDensity = 0 := by
+  rw [normalizedFlux_curvatureDensity, normalizedFlux_complementCurvatureDensity]
+  norm_num
+
+
+/-! ### 8. Coordinate-free intrinsic quantum geometric tensor -/
+
+/-- Coordinate-free quantum geometric tensor `Q_P(V,W) = Tr(P V W)`. -/
 def qgt {n : Type*} [Fintype n] (P V W : Matrix n n ℂ) : ℂ := trace (P * V * W)
-/-- The quantum metric `g_P(V, W) = Re Q_P(V, W)`. -/
+/-- Real metric part `Re Q_P(V,W)` of the quantum geometric tensor. -/
 def qgtMetric {n : Type*} [Fintype n] (P V W : Matrix n n ℂ) : ℝ := (qgt P V W).re
-/-- The Berry curvature `Ω_P(V, W) = 2 Im Q_P(V, W)`. -/
+/-- Curvature part `2 Im Q_P(V,W)`; equals minus the projector curvature `i Tr(P[V,W])` on Hermitian tangents. -/
 def qgtCurvature {n : Type*} [Fintype n] (P V W : Matrix n n ℂ) : ℝ := 2 * (qgt P V W).im
 
 theorem qgt_curvature_sq_le {n : Type*} [Fintype n] {P V W : Matrix n n ℂ}
