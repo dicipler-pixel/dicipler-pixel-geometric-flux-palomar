@@ -1,9 +1,12 @@
 # GeometricFlux — Palomar submission package
 
 Palomar Registry submission package for the Lean 4 formalization accompanying
-the preprint *From Geometric Flux to Magnetic Charge: A Checked Pauli Curvature
-and an Explicit Physical Bridge* (Jeromie Beasley, version 6, 23 November 2026,
-Zenodo DOI [10.5281/zenodo.23972187](https://doi.org/10.5281/zenodo.23972187)).
+the version 6 draft *From Geometric Flux to Magnetic Charge: A Checked Pauli
+Curvature and an Explicit Physical Bridge*
+([pinned v6 draft](https://github.com/dicipler-pixel/geometric-flux-magnetic-charge-lean/blob/3431cda3b0a7ccd694a4ca93d83252cfcd56cbeb/paper/Geometric_Flux_and_Magnetic_Charge_v6.pdf),
+Jeromie Beasley, 23 November 2026) and the earlier version 4 Zenodo record
+([10.5281/zenodo.23972187](https://doi.org/10.5281/zenodo.23972187),
+5 November 2026).
 
 ## What is in this repository
 
@@ -31,27 +34,36 @@ Zenodo DOI [10.5281/zenodo.23972187](https://doi.org/10.5281/zenodo.23972187)).
 - `formalization.yaml` — v0.4 provenance, authorship, automation, fidelity,
   review and alignment metadata.
 - `LICENSE` — MIT licence for this repository snapshot.
-- `scripts/`, `test/`, `docbuild/`, `.github/` — copied Palomar template
-  verification, metadata validation, documentation and CI scaffolding.
+- `scripts/check-palomar-policy.py` — project-specific local policy check for
+  line-1 `module` headers, size and forbidden-token rules, and symlinks.
 
 ## Verification
 
 Run from the repository root:
 
 ```sh
-python3 scripts/check-lean-sources.py
 python3 scripts/check-palomar-policy.py
 lake build
 lake build GeometricFlux Solution --wfail
-ruby scripts/validate-formalization.rb formalization.yaml
-./scripts/verify-comparator.sh
 ```
 
 The default `lake build` includes `Challenge.lean` and therefore reports the
 deliberate statement-only `sorry` warnings for its theorem and definition
 holes. `lake build GeometricFlux Solution --wfail` must complete with exit 0
 and no diagnostics. `#print axioms` on every declaration in `comparator.json`
-reports only `propext`, `Classical.choice` and `Quot.sound`.
+reports only `propext`, `Classical.choice` and `Quot.sound`. The Palomar
+Comparator was run locally against the Palomar harness during assembly; its
+helper script is not shipped in this repository.
+
+## Mathematical context
+
+This package is a machine-checked reconstruction of classical two-level
+Pauli/Berry geometry — connecting to Wu–Yang (1975) two-chart gauge data,
+Berry (1984) two-level curvature, and Provost–Vallée (1980) projector
+geometry — together with reusable Mathlib scalar-clutching and
+differentiable-idempotent APIs. It is not a new Chern-class or
+magnetic-charge theorem; the cited literature supplies context and does not by
+itself guarantee Palomar's research-interest/notability criterion.
 
 ## Scope boundaries
 
@@ -66,9 +78,10 @@ scope and fidelity statement.
 
 ## Licence, authorship and AI disclosure
 
-Code and proofs: MIT (see `LICENSE`). Author and responsible maintainer:
-Jeromie Beasley. AI systems contributed under the author's direction and are
-not authors; the automation disclosure, including the Open Math/Ultramath
-swarms (`smxrvlgzf` and the local packaging swarm) and model names, is recorded
-in `formalization.yaml`. Submission goes to
+Code and proofs: MIT (see `LICENSE`). Human project author and responsible
+maintainer: Jeromie Beasley. The v6 draft's byline also prints GPT (OpenAI)
+and Claude (Anthropic) as AI systems; they are disclosed as automation and
+are not responsible maintainers. The automation disclosure, including the
+Open Math/Ultramath swarms (`smxrvlgzf` and the local packaging swarm) and
+model names, is recorded in `formalization.yaml`. Submission goes to
 <https://submit.palomar-registry.org/> after review and an exact public commit.

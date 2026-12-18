@@ -4,9 +4,13 @@ version: "v0.4"
 project:
   name: "GeometricFlux: checked Pauli curvature, spherical flux, and clutching data"
   description: >-
-    A standalone Lean 4 formalization accompanying “From Geometric Flux to
-    Magnetic Charge: A Checked Pauli Curvature and an Explicit Physical Bridge”
-    (Zenodo DOI 10.5281/zenodo.23972187). Its canonical Pauli API proves the
+    A standalone Lean 4 formalization accompanying the version 6 draft
+    “From Geometric Flux to Magnetic Charge: A Checked Pauli Curvature and
+    an Explicit Physical Bridge” (GitHub draft at commit
+    3431cda3b0a7ccd694a4ca93d83252cfcd56cbeb of
+    dicipler-pixel/geometric-flux-magnetic-charge-lean) and the earlier
+    version 4 Zenodo record (DOI 10.5281/zenodo.23972187). Its canonical
+    Pauli API proves the
     lower-projector curvature i Tr(P [D(a), D(b)]) = n·(a×b)/2, specializes
     the actual entrywise derivatives on the unit sphere to sin θ/2, and
     evaluates the iterated coordinate flux as 2π and its normalization as 1.
@@ -30,29 +34,57 @@ classification:
   msc2020: ["81Q70", "81T13", "53C80"]
 
 sources:
-  - title: "From Geometric Flux to Magnetic Charge: A Checked Pauli Curvature and an Explicit Physical Bridge"
+  - title: "From Geometric Flux to Magnetic Charge: A Checked Pauli Curvature and an Explicit Physical Bridge (version 6 draft)"
     authors:
       - "Jeromie Beasley"
       - "GPT (OpenAI)"
       - "Claude (Anthropic)"
-    id: "https://doi.org/10.5281/zenodo.23972187"
+    id: "https://github.com/dicipler-pixel/geometric-flux-magnetic-charge-lean/blob/3431cda3b0a7ccd694a4ca93d83252cfcd56cbeb/paper/Geometric_Flux_and_Magnetic_Charge_v6.pdf"
     type: "paper"
-    location: "Version 6.0 (23 November 2026), Sections 2–4 and 7, and the declaration-to-claim map"
+    location: "Version 6 draft (23 November 2026), Sections 2–4 and 7"
     relationship: "formalizes"
     note: >-
-      The bibliographic author line of v6 names all three entries above; GPT
-      and Claude are AI systems. The package checks the Pauli curvature,
-      spherical coordinate flux, explicit two-chart data, Berry gauge
-      difference, and transition winding of the preprint, and strengthens the
-      winding representation with Mathlib's native AddCircle invariant. It
+      The v6 draft byline prints all three entries above; GPT and Claude are AI
+      systems and are not responsible maintainers. The package checks the Pauli
+      curvature, spherical coordinate flux, explicit two-chart data, Berry
+      gauge difference, and transition winding of the draft, and strengthens
+      the winding representation with Mathlib's native AddCircle invariant. It
       also contains reusable scalar-cocycle, idempotent, spectral, Clifford,
       spherical-direction, and radial-scaling developments. Those auxiliary
       APIs reorganize and extend the proof development; they are not claimed
       as new mathematics or as formalizations of every written statement in
-      the preprint. The physical bridge remains conditional and external to
-      the geometric theorems.
+      the draft. The physical bridge remains conditional and external to the
+      geometric theorems.
     license: "CC-BY-4.0"
     author_endorsement: "participated"
+  - title: "From Geometric Flux to Magnetic Charge: paper and Lean proofs (version 4)"
+    authors:
+      - "Jeromie Beasley"
+    id: "https://doi.org/10.5281/zenodo.23972187"
+    type: "paper"
+    location: "Version 4 (5 November 2026)"
+    relationship: "background"
+    note: "Earlier archived Zenodo release preceding the v6 GitHub draft."
+  - title: "Concept of nonintegrable phase factors and global formulation of gauge fields"
+    authors:
+      - "T. T. Wu"
+      - "C. N. Yang"
+    type: "paper"
+    location: "Phys. Rev. D 12, 3845–3857 (1975)"
+    relationship: "background"
+  - title: "Quantal phase factors accompanying adiabatic changes"
+    authors:
+      - "M. V. Berry"
+    type: "paper"
+    location: "Proc. R. Soc. Lond. A 392, 45–57 (1984)"
+    relationship: "background"
+  - title: "Riemannian structure on manifolds of quantum states"
+    authors:
+      - "J. P. Provost"
+      - "G. Vallée"
+    type: "paper"
+    location: "Comm. Math. Phys. 76, 289–301 (1980)"
+    relationship: "background"
 
 status:
   scope: >-
@@ -81,7 +113,7 @@ status:
     result.
   sorry_count: 0
   sorry_in_definitions: 0
-  axioms: []
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
   main_results:
     - declaration: "GeometricFlux.Challenge.general_projector_curvature"
       file: "Solution.lean"
@@ -306,20 +338,22 @@ review:
     contributors separately completed Lean 4.35.0 source builds and
     per-declaration axiom audits. Their #print axioms reports record only the
     standard logical dependencies propext, Quot.sound and Classical.choice;
-    the explicitly ordered project-level status.axioms value is [] and is not
-    a claim that proofs avoid these standard dependencies. Palomar curation
+    the project-level status.axioms value records these same three standard
+    axioms. Palomar curation
     performs Lean 4.37.0 port checks and metadata/source validation. Local
     assembly verification recorded: `lake build` exits 0 with only the 24
     deliberate Challenge `sorry` warnings; `lake build GeometricFlux Solution
-    --wfail` exits 0 with no diagnostics; `#print axioms` on all 22 compared
+    --wfail` exits 0 with no diagnostics; and `#print axioms` on all 22 compared
     theorems and both definition holes reports exactly propext, Quot.sound and
-    Classical.choice; and `scripts/verify-comparator.sh` (con-ron, nanoda and
-    Lean default kernels) reports "Your solution is okay!". Comparator checks
-    the types and axioms of
+    Classical.choice. The Palomar Comparator was run locally against the
+    Palomar harness (con-ron, nanoda and Lean default kernels) and reported
+    "Your solution is okay!"; the helper script used for that local run is not
+    shipped in this repository. Comparator checks the types and axioms of
     definition holes, but not whether their supplied bodies have the intended
     mathematical values; those bodies therefore also require
-    source/specification review. V6 states that it has not been independently
-    peer reviewed, and no external human peer review or Palomar editorial
+    source/specification review. The v6 draft states that it has not been
+    independently peer reviewed, and no external human peer review or Palomar
+    editorial
     acceptance is claimed here.
 
 alignment:
