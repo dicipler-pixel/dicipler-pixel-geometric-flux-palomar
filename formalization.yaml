@@ -18,8 +18,12 @@ project:
     connection difference 1, and native AddCircle winding number 1. Separate
     reusable modules construct scalar and two-open-circle VectorBundleCore
     clutching data, develop differentiable idempotent and spectral calculus,
-    and prove positive-dilation curvature scaling of degree −2 together with
-    non-existence of a continuous extension at the origin. The explicit chart
+    prove positive-dilation curvature scaling of degree −2 together with
+    non-existence of a continuous extension at the origin, and establish a
+    layered structural curvature--winding correspondence (all-degree two-cap
+    FTC pullback, two-hemisphere Stokes, general Hilbert-space gauge-lift
+    winding, coordinate Cartan dA = F, Bloch-sphere tangent area/nondegeneracy,
+    and a sharpness audit). The explicit chart
     functions are not themselves identified with a smooth eigenline bundle or
     an abstract first Chern class, and no physical electromagnetic field or
     magnetic particle is constructed.
@@ -95,9 +99,14 @@ status:
     explicit north/south sections, e^{iφ} transition, Berry gauge difference
     1, and AddCircle.windingNumber = 1; (4) generic scalar-cocycle clutching
     through VectorBundleCore.ofScalar and ofTwoOpenCircle, plus the
-    differentiable idempotent identities D P + P D = D and trace D = 0; and
+    differentiable idempotent identities D P + P D = D and trace D = 0;
     (5) positive-dilation degree −2 curvature scaling and non-existence of a
-    continuous extension at the origin. The scalar-cocycle theorem is an
+    continuous extension at the origin; (6) the structural degree-n
+    curvature--winding correspondence, two-hemisphere rectangle Stokes, the
+    Hilbert-space gauge-lift winding law, and the coordinate Cartan identity
+    dA = F; and (7) the pole obstruction for scalar primitives, latitude-cut
+    independence, and complementary-band curvature/flux cancellation. The
+    scalar-cocycle theorem is an
     abstract clutching API, not a proof that the concrete north/south spinors
     form that cocycle's geometric bundle. The plain uN and uS chart functions
     are explicit two-chart data, not themselves a smooth eigenline bundle. The
@@ -225,6 +234,71 @@ status:
       sorry_count: 0
       axioms: ["propext", "Quot.sound", "Classical.choice"]
       comparator_config: "comparator.json"
+    - declaration: "GeometricFlux.Challenge.structural_curvature_winding_correspondence"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "GeometricFlux.Challenge.normalizedFlux_twisted_eq_windingNumber"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "GeometricFlux.Challenge.structural_curvature_winding_correspondence_degree_one"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "GeometricFlux.Challenge.sphericalFlux_eq_equatorial_integral"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "GeometricFlux.Challenge.integral_connectionRe_sub_gauge_eq_two_pi_mul_winding"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "GeometricFlux.Challenge.spherical_curvature_from_connection"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "GeometricFlux.Challenge.no_global_regular_gauge"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "GeometricFlux.Challenge.flux_is_transition_jump"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "GeometricFlux.Challenge.flux_one_at_every_cut"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "GeometricFlux.Challenge.spherical_curvature_complement_from_derivatives"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "GeometricFlux.Challenge.sphericalFlux_complementCurvatureDensity"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "GeometricFlux.Challenge.normalizedFlux_complementCurvatureDensity"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "GeometricFlux.Challenge.total_chern_zero"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
 
 automation:
   methods:
@@ -283,6 +357,24 @@ automation:
         members; no model-dependent proof claim or cost figure is inferred.
         Final package verification is established by its actual build and
         Comparator logs, not by this automation record.
+    - method: "agent"
+      models: ["Open Math OS Ultramath swarms smxstd0pl, smxste0l2, smxsu84si"]
+      framework: "Ultramath swarms smxstd0pl, smxste0l2, and smxsu84si on Open Math OS"
+      tool_setup: >-
+        Local-only Lean 4.37.0 and Mathlib v4.37.0 development and audit of
+        the layered structural curvature--winding upgrade (all-degree two-cap
+        FTC correspondence, two-hemisphere Stokes, general Hilbert-space
+        gauge-lift winding, coordinate Cartan dA = F, Bloch-sphere tangent
+        area/nondegeneracy, and sharpness audit).
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local Linux VM"
+      prompting_notes: >-
+        Six verified modules were selected and refactored into GeometricFlux/
+        under line-1 module headers, while redundant degree-n evaluation and
+        smoke-check scripts were dropped. Final verification is established by
+        local lake build --wfail, axiom checks, and policy checks.
   spend_usd: "not tracked"
   notes: >-
     Jeromie Beasley is the responsible human maintainer. AI systems are
@@ -322,7 +414,12 @@ fidelity:
     applies to the concrete eigenline claim. The new radial theorem concerns
     fixed tangent arguments under positive dilation and is not a spatial
     pullback degree theorem; the conventional total value and fderiv at the
-    origin are not interpreted as continuous extension.
+    origin are not interpreted as continuous extension. The layered structural
+    upgrade proves a genuine two-cap FTC / pullback correspondence across all
+    integer degrees n, a general Hilbert-space gauge-lift winding theorem, and
+    the coordinate Cartan identity dA = F, while GeometricFlux.CurvatureWindingAudit
+    explicitly documents sharpness limits: this remains a structural two-cap
+    FTC and pullback correspondence, not an abstract Chern-class theorem.
 
 review:
   status: "self-assessed"
@@ -341,9 +438,9 @@ review:
     the project-level status.axioms value records these same three standard
     axioms. Palomar curation
     performs Lean 4.37.0 port checks and metadata/source validation. Local
-    assembly verification recorded: `lake build` exits 0 with only the 24
+    assembly verification recorded: `lake build` exits 0 with only the 37
     deliberate Challenge `sorry` warnings; `lake build GeometricFlux Solution
-    --wfail` exits 0 with no diagnostics; and `#print axioms` on all 22 compared
+    --wfail` exits 0 with no diagnostics; and `#print axioms` on all 35 compared
     theorems and both definition holes reports exactly propext, Quot.sound and
     Classical.choice. The Palomar Comparator was run locally against the
     Palomar harness (con-ron, nanoda and Lean default kernels) and reported
@@ -470,8 +567,76 @@ alignment:
       status: "proved"
       note: "Specializes non-extension to the canonical total normalization; its conventional origin value and zero fderiv do not imply regularity."
 
+    - source: "Layered structural upgrade from accepted smxste0l2/m1 (AllDegreeCorrespondence.lean)"
+      lean: "GeometricFlux.Challenge.structural_curvature_winding_correspondence"
+      module: "Solution"
+      status: "proved"
+      note: "All-degree structural correspondence at arbitrary latitude θ₀: two-cap FTC identifies pulled-back spherical flux with the chart connection-jump integral, and the logarithmic-derivative identity equates that jump integral with 2π times the intrinsic AddCircle winding number."
+    - source: "Layered structural upgrade from accepted smxste0l2/m1 (AllDegreeCorrespondence.lean)"
+      lean: "GeometricFlux.Challenge.normalizedFlux_twisted_eq_windingNumber"
+      module: "Solution"
+      status: "proved"
+      note: "Normalized pulled-back degree-n curvature equals the intrinsic AddCircle winding number via the structural two-cap correspondence rather than independent numeral evaluation."
+    - source: "Layered structural upgrade from accepted smxste0l2/m1 (AllDegreeCorrespondence.lean)"
+      lean: "GeometricFlux.Challenge.structural_curvature_winding_correspondence_degree_one"
+      module: "Solution"
+      status: "proved"
+      note: "Specializes the arbitrary-latitude structural correspondence to degree n = 1 for the originally selected north/south Pauli data."
+    - source: "Layered structural upgrade from accepted smxstd0pl/m1 (CylinderStokes.lean)"
+      lean: "GeometricFlux.Challenge.sphericalFlux_eq_equatorial_integral"
+      module: "Solution"
+      status: "proved"
+      note: "Derives the equatorial connection-jump boundary formula for the Pauli curvature flux from the general two-hemisphere rectangle Stokes identity."
+    - source: "Layered structural upgrade from accepted smxstd0pl/m2 (GaugeWinding.lean)"
+      lean: "GeometricFlux.Challenge.integral_connectionRe_sub_gauge_eq_two_pi_mul_winding"
+      module: "Solution"
+      status: "proved"
+      note: "In an arbitrary complex inner-product space, the unit-interval integral of a U(1) Berry gauge jump equals 2π times the intrinsic AddCircle winding number of any loop with the corresponding differentiable lift."
+    - source: "Layered structural upgrade from accepted smxste0l2/m10 (CurvatureWindingCartan.lean)"
+      lean: "GeometricFlux.Challenge.spherical_curvature_from_connection"
+      module: "Solution"
+      status: "proved"
+      note: "Identifies the spherical Pauli projector curvature with the coordinate exterior derivative ∂θ Aφ − ∂φ Aθ of the northern Berry connection."
+
+    - source: "V6 Section 4, Subsection 'Pole obstruction' (thm:pole); Lean name no_global_regular_gauge"
+      lean: "GeometricFlux.Challenge.no_global_regular_gauge"
+      module: "Solution"
+      status: "proved"
+      note: "No real primitive of curvatureDensity takes equal values at 0 and pi; the statement quantifies over real functions, not smooth one-forms on the sphere."
+    - source: "V6 Section 4, Subsection 'Latitude-cut independence' (thm:cut), Eq. (eq:cut)"
+      lean: "GeometricFlux.Challenge.flux_is_transition_jump"
+      module: "Solution"
+      status: "proved"
+      note: "The split polar integral over [0, theta0] and [theta0, pi] equals the north-minus-south coefficient jump at every real cut theta0."
+    - source: "V6 Section 4, Subsection 'Latitude-cut independence' (thm:cut)"
+      lean: "GeometricFlux.Challenge.flux_one_at_every_cut"
+      module: "Solution"
+      status: "proved"
+      note: "The same split polar integral equals 1 at every real cut theta0; outside [0, pi] it is an oriented interval-integral identity."
+    - source: "V6 Section 5, Theorem 'Derived band-flux cancellation' (thm:bands)"
+      lean: "GeometricFlux.Challenge.spherical_curvature_complement_from_derivatives"
+      module: "Solution"
+      status: "proved"
+      note: "Builds the complementary-band curvature from actual entrywise derivatives of 1 - P and obtains -sin(theta)/2."
+    - source: "V6 Section 5, Theorem 'Derived band-flux cancellation' (thm:bands)"
+      lean: "GeometricFlux.Challenge.sphericalFlux_complementCurvatureDensity"
+      module: "Solution"
+      status: "proved"
+      note: "Oriented polar integral of the complementary curvature density equals -2*pi."
+    - source: "V6 Section 5, Theorem 'Derived band-flux cancellation' (thm:bands)"
+      lean: "GeometricFlux.Challenge.normalizedFlux_complementCurvatureDensity"
+      module: "Solution"
+      status: "proved"
+      note: "Normalized complementary coordinate flux equals -1."
+    - source: "V6 Section 5, Theorem 'Derived band-flux cancellation' (thm:bands); historical name retained"
+      lean: "GeometricFlux.Challenge.total_chern_zero"
+      module: "Solution"
+      status: "proved"
+      note: "Sum of the two normalized real fluxes is zero; as v6 states, this is not a theorem about a constructed Chern-class object."
+
 acknowledgements: >-
   Lean 4 and Mathlib; the PalomarRegistry template, Comparator and bundled
   independent kernels; the Ultramath smxrvlgzf contributors and independent
-  m2 auditor; the smxs3fjag curation contributors; and Jeromie Beasley for the
+  m2 auditor; the smxs3fjag curation contributors; the smxstd0pl, smxste0l2
+  and smxsu84si structural-upgrade contributors; and Jeromie Beasley for the
   source research direction, authorship and maintenance.

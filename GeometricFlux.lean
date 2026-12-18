@@ -1,7 +1,13 @@
 module
 
 public import GeometricFlux.BerryGauge
+public import GeometricFlux.BlochArea
+public import GeometricFlux.CurvatureWinding
+public import GeometricFlux.CurvatureWindingAudit
+public import GeometricFlux.CurvatureWindingCartan
+public import GeometricFlux.CylinderStokes
 public import GeometricFlux.Direction
+public import GeometricFlux.GaugeWinding
 public import GeometricFlux.Idempotent
 public import GeometricFlux.Idempotent.Examples
 public import GeometricFlux.Pauli

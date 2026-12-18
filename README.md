@@ -15,6 +15,14 @@ Jeromie Beasley, 23 November 2026) and the earlier version 4 Zenodo record
   `scalarBundle` and `twoOpenCircleBundle`).
 - `Solution.lean` — the same declarations proved from the `GeometricFlux`
   library, with matching names and types.
+
+Section 7 of `Challenge.lean`/`Solution.lean` contains seven results that v6
+(Sections 4–5) presents as checked: the pole obstruction
+(`no_global_regular_gauge`), latitude-cut independence
+(`flux_is_transition_jump`, `flux_one_at_every_cut`) and derived band-flux
+cancellation (`spherical_curvature_complement_from_derivatives`,
+`sphericalFlux_complementCurvatureDensity`,
+`normalizedFlux_complementCurvatureDensity`, `total_chern_zero`).
 - `GeometricFlux/` — the curated, non-duplicating proof development:
   - `Pauli/Core.lean`, `Pauli/Clifford.lean`, `Pauli/Spectral.lean`,
     `Pauli.lean` and `Radial.lean` — canonical Pauli matrix, projector,
@@ -28,14 +36,21 @@ Jeromie Beasley, 23 November 2026) and the earlier version 4 Zenodo record
   - `ScalarCocycle.lean` — scalar-cocycle `VectorBundleCore` constructors and
     two-open unit-circle clutching;
   - `Idempotent.lean`, `Idempotent/Examples.lean` — differentiable
-    idempotent-matrix calculus and examples.
-- `comparator.json` — the Palomar Comparator configuration listing the 22
+    idempotent-matrix calculus and examples;
+  - `CurvatureWinding.lean`, `CylinderStokes.lean`, `GaugeWinding.lean`,
+    `CurvatureWindingCartan.lean`, `BlochArea.lean`, and
+    `CurvatureWindingAudit.lean` — all-degree structural two-cap FTC
+    curvature--winding correspondence, two-hemisphere Stokes, general
+    Hilbert-space gauge-lift winding, coordinate Cartan `dA = F`,
+    chart-free Bloch-sphere area/nondegeneracy, and sharpness audit.
+- `comparator.json` — the Palomar Comparator configuration listing the 35
   compared theorems and the two Challenge definition holes.
 - `formalization.yaml` — v0.4 provenance, authorship, automation, fidelity,
   review and alignment metadata.
 - `LICENSE` — MIT licence for this repository snapshot.
 - `scripts/check-palomar-policy.py` — project-specific local policy check for
-  line-1 `module` headers, size and forbidden-token rules, and symlinks.
+  line-1 `module` headers, size and forbidden-token rules, symlinks,
+  licence/comparator/formalization synchronization, and README rubric text.
 
 ## Verification
 
@@ -61,14 +76,17 @@ This package is a machine-checked reconstruction of classical two-level
 Pauli/Berry geometry — connecting to Wu–Yang (1975) two-chart gauge data,
 Berry (1984) two-level curvature, and Provost–Vallée (1980) projector
 geometry — together with reusable Mathlib scalar-clutching and
-differentiable-idempotent APIs. It is not a new Chern-class or
-magnetic-charge theorem; the cited literature supplies context and does not by
-itself guarantee Palomar's research-interest/notability criterion.
+differentiable-idempotent APIs. It is not an abstract Chern-class or magnetic-charge theorem; the new
+structural modules establish a two-cap FTC / azimuthal-pullback
+curvature--winding correspondence across all integer degrees, a general
+Hilbert-space gauge-lift winding law, and the coordinate Cartan identity
+`dA = F`, while `GeometricFlux/CurvatureWindingAudit.lean` explicitly records
+sharpness countermodels for uncoupled densities and loops.
 
 ## Scope boundaries
 
-The formalized claims concern the explicit degree-one Pauli sphere and its
-two-chart data. The package does not formalize an abstract first Chern class or
+The formalized claims concern the explicit Pauli sphere, its two-chart data,
+and its degree-`n` azimuthal pullbacks. The package does not formalize an abstract first Chern class or
 Chern–Weil comparison, general coordinate/gauge invariance, spatial pullback
 degree theory, monopole vector calculus, SU(2) covariance, or any physical
 electromagnetic field or magnetic particle. `uN`/`uS` are concrete two-chart
