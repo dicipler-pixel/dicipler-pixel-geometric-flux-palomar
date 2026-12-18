@@ -1,0 +1,443 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "GeometricFlux: checked Pauli curvature, spherical flux, and clutching data"
+  description: >-
+    A standalone Lean 4 formalization accompanying “From Geometric Flux to
+    Magnetic Charge: A Checked Pauli Curvature and an Explicit Physical Bridge”
+    (Zenodo DOI 10.5281/zenodo.23972187). Its canonical Pauli API proves the
+    lower-projector curvature i Tr(P [D(a), D(b)]) = n·(a×b)/2, specializes
+    the actual entrywise derivatives on the unit sphere to sin θ/2, and
+    evaluates the iterated coordinate flux as 2π and its normalization as 1.
+    Explicit north/south spinor data have transition phase e^{iφ}, Berry
+    connection difference 1, and native AddCircle winding number 1. Separate
+    reusable modules construct scalar and two-open-circle VectorBundleCore
+    clutching data, develop differentiable idempotent and spectral calculus,
+    and prove positive-dilation curvature scaling of degree −2 together with
+    non-existence of a continuous extension at the origin. The explicit chart
+    functions are not themselves identified with a smooth eigenline bundle or
+    an abstract first Chern class, and no physical electromagnetic field or
+    magnetic particle is constructed.
+  authors:
+    - "Jeromie Beasley"
+  responsible_maintainers:
+    - "Jeromie Beasley"
+  license: "MIT"
+
+classification:
+  arxiv: ["math-ph", "math.DG"]
+  msc2020: ["81Q70", "81T13", "53C80"]
+
+sources:
+  - title: "From Geometric Flux to Magnetic Charge: A Checked Pauli Curvature and an Explicit Physical Bridge"
+    authors:
+      - "Jeromie Beasley"
+      - "GPT (OpenAI)"
+      - "Claude (Anthropic)"
+    id: "https://doi.org/10.5281/zenodo.23972187"
+    type: "paper"
+    location: "Version 6.0 (23 November 2026), Sections 2–4 and 7, and the declaration-to-claim map"
+    relationship: "formalizes"
+    note: >-
+      The bibliographic author line of v6 names all three entries above; GPT
+      and Claude are AI systems. The package checks the Pauli curvature,
+      spherical coordinate flux, explicit two-chart data, Berry gauge
+      difference, and transition winding of the preprint, and strengthens the
+      winding representation with Mathlib's native AddCircle invariant. It
+      also contains reusable scalar-cocycle, idempotent, spectral, Clifford,
+      spherical-direction, and radial-scaling developments. Those auxiliary
+      APIs reorganize and extend the proof development; they are not claimed
+      as new mathematics or as formalizations of every written statement in
+      the preprint. The physical bridge remains conditional and external to
+      the geometric theorems.
+    license: "CC-BY-4.0"
+    author_endorsement: "participated"
+
+status:
+  scope: >-
+    The proof development contains no sorry outside the deliberate Challenge
+    statement and definition holes. The compared Solution declarations prove:
+    (1) the general Pauli lower-projector curvature formula; (2) spherical
+    curvature sin θ/2, coordinate flux 2π, and normalized flux 1; (3) the
+    explicit north/south sections, e^{iφ} transition, Berry gauge difference
+    1, and AddCircle.windingNumber = 1; (4) generic scalar-cocycle clutching
+    through VectorBundleCore.ofScalar and ofTwoOpenCircle, plus the
+    differentiable idempotent identities D P + P D = D and trace D = 0; and
+    (5) positive-dilation degree −2 curvature scaling and non-existence of a
+    continuous extension at the origin. The scalar-cocycle theorem is an
+    abstract clutching API, not a proof that the concrete north/south spinors
+    form that cocycle's geometric bundle. The plain uN and uS chart functions
+    are explicit two-chart data, not themselves a smooth eigenline bundle. The
+    standard normalized flux is a real-valued coordinate computation, not an
+    abstract Chern class, a general quantization theorem, or a proof of
+    coordinate/gauge invariance for arbitrary families. General spatial
+    pullback degree theory, Chern–Weil comparison, general invariance, and
+    electromagnetic field/source equations remain outside scope. Monopole
+    vector-calculus and SU(2) covariance are NOT claimed. The total extended
+    projector has a conventional value at the origin solely through
+    NormedSpace.normalize; its origin fderiv value is not evidence of
+    regularity, and the non-extension theorem is the operative singularity
+    result.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+  main_results:
+    - declaration: "GeometricFlux.Challenge.general_projector_curvature"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "GeometricFlux.Challenge.spherical_curvature"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "GeometricFlux.Challenge.spherical_curvature_from_derivatives"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "GeometricFlux.Challenge.sphericalFlux_curvatureDensity"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "GeometricFlux.Challenge.normalizedFlux_curvatureDensity"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "GeometricFlux.Challenge.south_eq_transition_north"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "GeometricFlux.Challenge.sigma_mulVec_north"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "GeometricFlux.Challenge.sigma_mulVec_south"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "GeometricFlux.Challenge.north_normalized"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "GeometricFlux.Challenge.south_normalized"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "GeometricFlux.Challenge.connection_north"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "GeometricFlux.Challenge.connection_south"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "GeometricFlux.Challenge.connection_north_sub_south"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "GeometricFlux.Challenge.windingNumber_transitionAngleLoop"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "GeometricFlux.Challenge.homeomorphCircle_transitionAngleLoop"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "GeometricFlux.Challenge.scalarBundle_coordChange_apply"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "GeometricFlux.Challenge.twoOpenCircleBundle_coordChange"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "GeometricFlux.Challenge.differentiable_idempotent_tangent"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "GeometricFlux.Challenge.trace_eq_zero_of_idempotent_tangent"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "GeometricFlux.Challenge.extendedCurvature_smul_of_pos"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "GeometricFlux.Challenge.no_continuous_extendedProjector_extension"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "GeometricFlux.Challenge.not_continuousAt_extendedProjector_zero"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT (OpenAI)", "Claude (Anthropic)"]
+      framework: "AI chat assistants and repository agent sessions under the author's direction"
+      tool_setup: >-
+        Historical FluxCharge development with Lean, Mathlib, local CI,
+        leanchecker and axiom audits. The accepted reports record subsequent
+        reconstruction checks with Lean 4.35.0; the Palomar package targets
+        Lean 4.37.0 and Mathlib v4.37.0.
+      cost:
+        wall_time: "Multi-session work; exact wall-clock time not tracked"
+        spend_usd: "not tracked"
+        hardware: "local Linux development environment and AI services"
+      prompting_notes: >-
+        GPT and Claude collaborated on mathematics, drafting, Lean development
+        and review as disclosed in v6. The human author selected the research
+        direction and statements and remains responsible for the result.
+    - method: "agent"
+      models: ["DeepSeek V4.1 Flash", "Kimi K3.1 Pro"]
+      framework: "Ultramath swarm smxrvlgzf on Open Math OS"
+      tool_setup: >-
+        Independent member directions produced and checked canonical Pauli,
+        spherical, direction, idempotent, spectral, chart/winding, scalar
+        cocycle, radial and Clifford modules with Lean 4.35.0 and the installed
+        Mathlib. Member m2 independently audited the v6 reference, statement
+        boundaries and axiom dependencies. The accepted module reports and m2
+        audit are the provenance record used by this package.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local Linux VM"
+      prompting_notes: >-
+        Members received separate curation or verification directions, were
+        required to compile their artifacts and audit axioms, and did not push
+        or submit externally. Their mathematical claims were accepted only
+        with local checked artifacts; AI output was not treated as a proof by
+        itself.
+    - method: "agent"
+      models: ["Kimi K3.1 Pro (runtime identifier moonshotai/kimi-k3.1-pro)"]
+      framework: "Ultramath swarm smxs3fjag on Open Math OS"
+      tool_setup: >-
+        Local-only Palomar curation with Lean 4.37.0, Mathlib v4.37.0, Lake,
+        Ruby/Python metadata validators, source scanners, and the toolchain's
+        Comparator harness. No network submission, git push, pull request, or
+        external publication is part of this method.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local Linux VM"
+      prompting_notes: >-
+        Ten agents were assigned nonoverlapping canonical-module, Challenge,
+        Solution, facade, audit, and metadata directions. The local active-task
+        orchestration records expose the model identifier above for curation
+        members; no model-dependent proof claim or cost figure is inferred.
+        Final package verification is established by its actual build and
+        Comparator logs, not by this automation record.
+  spend_usd: "not tracked"
+  notes: >-
+    Jeromie Beasley is the responsible human maintainer. AI systems are
+    disclosed as automation and, where the v6 source itself credits them, as
+    bibliographic source authors; they are not responsible maintainers. Every
+    accepted proof must be rechecked by Lean in the assembled package. No
+    independently verified monetary total is available.
+
+fidelity:
+  divergences: >-
+    The package uses Fin 3 coordinates and canonical Mathlib APIs rather than
+    the legacy nested-tuple implementation, adds abstract scalar clutching and
+    native AddCircle winding, and includes auxiliary spectral, idempotent,
+    Clifford and positive-dilation results beyond the five legacy comparison
+    declarations. NormalizedFlux remains a real coordinate integral divided by
+    2π: m2's semantic audit proves that scalar multiples realize every real
+    normalized value and that half the standard density has value 1/2, so the
+    value 1 is specific to the fixed geometric integrand and is not general
+    quantization or an abstract first-Chern-class theorem. The electromagnetic
+    bridge in Section 7 is not derived; spatial maps, physical units and a
+    field identification remain external hypotheses. M2 V6 AUDIT FINDING 1:
+    the sentence at v6 line 270, in the discussion immediately after thm:cut,
+    says “the transition map, its
+    winding and the general invariance theorem remain written mathematics”
+    and contradicts Section 4 and the checked declarations. The transition map and
+    its winding are checked; only general coordinate and gauge invariance
+    remains written mathematics, so that replacement clause is required. M2
+    V6 AUDIT FINDING 2: phrases saying the original code “constructs the
+    eigenline bundle” overstate its formal object. Its uN and uS are plain
+    functions ℝ → ℝ → Fin 2 → ℂ with checked eigenvector, normalization,
+    transition and connection identities, not a smooth/vector-bundle instance,
+    sphere atlas, concrete overlap cocycle or classifying-space map;
+    “constructs the explicit two-chart data” is accurate. This package adds a
+    genuine generic VectorBundleCore constructor and native winding theorem,
+    but does not identify the concrete Berry charts with that generic cocycle
+    or construct an abstract Chern class, so the representational caveat still
+    applies to the concrete eigenline claim. The new radial theorem concerns
+    fixed tangent arguments under positive dilation and is not a spatial
+    pullback degree theorem; the conventional total value and fderiv at the
+    origin are not interpreted as continuous extension.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Jeromie Beasley (author and responsible maintainer)"
+    - "Ultramath smxrvlgzf member m2 (independent AI-assisted v6 semantic and axiom audit)"
+    - "Ultramath smxs3fjag curation agents (module and metadata review)"
+  notes: >-
+    M2 independently checked the legacy reference from source, generated
+    #print axioms checks for 306 declarations, added semantic counterexamples
+    to overbroad readings, and identified the two v6
+    documentation/representation findings recorded above. The accepted
+    contributors separately completed Lean 4.35.0 source builds and
+    per-declaration axiom audits. Their #print axioms reports record only the
+    standard logical dependencies propext, Quot.sound and Classical.choice;
+    the explicitly ordered project-level status.axioms value is [] and is not
+    a claim that proofs avoid these standard dependencies. Palomar curation
+    performs Lean 4.37.0 port checks and metadata/source validation. Local
+    assembly verification recorded: `lake build` exits 0 with only the 24
+    deliberate Challenge `sorry` warnings; `lake build GeometricFlux Solution
+    --wfail` exits 0 with no diagnostics; `#print axioms` on all 22 compared
+    theorems and both definition holes reports exactly propext, Quot.sound and
+    Classical.choice; and `scripts/verify-comparator.sh` (con-ron, nanoda and
+    Lean default kernels) reports "Your solution is okay!". Comparator checks
+    the types and axioms of
+    definition holes, but not whether their supplied bodies have the intended
+    mathematical values; those bodies therefore also require
+    source/specification review. V6 states that it has not been independently
+    peer reviewed, and no external human peer review or Palomar editorial
+    acceptance is claimed here.
+
+alignment:
+  namespace: "GeometricFlux.Challenge"
+  statements:
+    - source: "V6 Section 3, Proposition 'Berry curvature of the lower eigenline' (prop:curvature), Eq. omega"
+      lean: "GeometricFlux.Challenge.general_projector_curvature"
+      module: "Solution"
+      status: "proved"
+      note: "General affine-projector form i Tr(P[D(a),D(b)]) = n·(a×b)/2; no unit hypothesis is needed for this algebraic identity."
+    - source: "V6 Section 3, Proposition 'Berry curvature of the lower eigenline' (prop:curvature), spherical specialization"
+      lean: "GeometricFlux.Challenge.spherical_curvature"
+      module: "Solution"
+      status: "proved"
+      note: "Uses the explicit spherical tangent formulas and the same lower-band sign/orientation convention."
+    - source: "V6 Section 3, entrywise-derivative curvature theorem (Eq. derived)"
+      lean: "GeometricFlux.Challenge.spherical_curvature_from_derivatives"
+      module: "Solution"
+      status: "proved"
+      note: "The matrices V and W use Lean's actual deriv of the projector entries; no matrix norm or assumed derivative entry is introduced."
+    - source: "V6 Section 3, Proposition 'Normalized flux' (prop:flux), Eqs. fluxdef and unit"
+      lean: "GeometricFlux.Challenge.sphericalFlux_curvatureDensity"
+      module: "Solution"
+      status: "proved"
+      note: "Iterated oriented theta-then-phi coordinate integral over [0,π] × [0,2π], equal to 2π."
+    - source: "V6 Section 3, Proposition 'Normalized flux' (prop:flux), Eq. unit"
+      lean: "GeometricFlux.Challenge.normalizedFlux_curvatureDensity"
+      module: "Solution"
+      status: "proved"
+      note: "Division of the fixed geometric coordinate flux by 2π; not a general integrality theorem."
+    - source: "V6 Section 4, Eq. states and Proposition 'The two charts, checked' (prop:bundle)"
+      lean: "GeometricFlux.Challenge.south_eq_transition_north"
+      module: "Solution"
+      status: "proved"
+      note: "Exact equality of explicit spinor functions u_S = e^{iφ}u_N, not by itself a vector-bundle instance."
+    - source: "V6 Section 4, Eq. states and Proposition 'The two charts, checked' (prop:bundle): lower-eigenvector equations"
+      lean: "GeometricFlux.Challenge.sigma_mulVec_north"
+      module: "Solution"
+      status: "proved"
+      note: "The northern spinor is a lower eigenvector of the Pauli matrix n(θ,φ)·σ."
+    - source: "V6 Section 4, Eq. states and Proposition 'The two charts, checked' (prop:bundle): lower-eigenvector equations"
+      lean: "GeometricFlux.Challenge.sigma_mulVec_south"
+      module: "Solution"
+      status: "proved"
+      note: "The southern spinor is a lower eigenvector of the Pauli matrix n(θ,φ)·σ."
+    - source: "V6 Section 4, Eq. states and Proposition 'The two charts, checked' (prop:bundle): unit normalization"
+      lean: "GeometricFlux.Challenge.north_normalized"
+      module: "Solution"
+      status: "proved"
+      note: "The northern spinor has squared component-sum norm one."
+    - source: "V6 Section 4, Eq. states and Proposition 'The two charts, checked' (prop:bundle): unit normalization"
+      lean: "GeometricFlux.Challenge.south_normalized"
+      module: "Solution"
+      status: "proved"
+      note: "The southern spinor has squared component-sum norm one."
+    - source: "V6 Section 4, Proposition 'Local coefficient identities' (prop:charts), Eq. charts"
+      lean: "GeometricFlux.Challenge.connection_north"
+      module: "Solution"
+      status: "proved"
+      note: "North Berry coefficient sin(θ/2)^2 = (1−cos θ)/2 using Re(i u†du)."
+    - source: "V6 Section 4, Proposition 'Local coefficient identities' (prop:charts), Eq. charts"
+      lean: "GeometricFlux.Challenge.connection_south"
+      module: "Solution"
+      status: "proved"
+      note: "South Berry coefficient −cos(θ/2)^2 = −(1+cos θ)/2 using the same sign convention."
+    - source: "V6 Section 4, Proposition 'Local coefficient identities' and Proposition 'The two charts, checked'"
+      lean: "GeometricFlux.Challenge.connection_north_sub_south"
+      module: "Solution"
+      status: "proved"
+      note: "Pointwise difference of the two fixed chart coefficients is 1 for all real coordinates; not general gauge invariance."
+    - source: "V6 Section 4, Proposition 'The two charts, checked' (prop:bundle), transition winding one"
+      lean: "GeometricFlux.Challenge.windingNumber_transitionAngleLoop"
+      module: "Solution"
+      status: "proved"
+      note: "Strengthens the legacy normalized logarithmic integral by using Mathlib's intrinsic AddCircle.windingNumber with integer value 1."
+    - source: "V6 Section 4, transition phase e^{iφ}; supporting identification for the intrinsic winding statement"
+      lean: "GeometricFlux.Challenge.homeomorphCircle_transitionAngleLoop"
+      module: "Solution"
+      status: "proved"
+      note: "Identifies the angle loop under AddCircle.homeomorphCircle' with Circle.exp on the 2π-period circle."
+    - source: "Auxiliary scalar-clutching API from accepted m6/ScalarCocycle.lean; not attributed as a v6 theorem"
+      lean: "GeometricFlux.Challenge.scalarBundle_coordChange_apply"
+      module: "Solution"
+      status: "proved"
+      note: "Reusable VectorBundleCore.ofScalar specification over an arbitrary indexed open cover; the definition-body hole is separately reviewed."
+    - source: "Auxiliary unit-circle two-open clutching API from accepted m6/ScalarCocycle.lean; not attributed as a v6 theorem"
+      lean: "GeometricFlux.Challenge.twoOpenCircleBundle_coordChange"
+      module: "Solution"
+      status: "proved"
+      note: "Reusable ofTwoOpenCircle coordinate-change formula; no identification with the concrete Pauli eigenline is asserted."
+    - source: "Auxiliary differentiable-idempotent calculus from accepted m5/Idempotent.lean"
+      lean: "GeometricFlux.Challenge.differentiable_idempotent_tangent"
+      module: "Solution"
+      status: "proved"
+      note: "From eventual idempotence and differentiability, derives D P + P D = D in a general normed algebra."
+    - source: "Auxiliary idempotent-trace calculus from accepted m5/Idempotent.lean"
+      lean: "GeometricFlux.Challenge.trace_eq_zero_of_idempotent_tangent"
+      module: "Solution"
+      status: "proved"
+      note: "Algebraic trace-zero theorem over a commutative coefficient ring, with no characteristic-zero or rank-one assumption."
+    - source: "Auxiliary positive-dilation result from accepted m4/Radial.lean; complements, rather than formalizes, v6 Section 7's written radial example"
+      lean: "GeometricFlux.Challenge.extendedCurvature_smul_of_pos"
+      module: "Solution"
+      status: "proved"
+      note: "For nonzero n and positive r, fixed-tangent spatial curvature scales by (r^2)⁻¹; this is not a pullback degree formula."
+    - source: "Auxiliary origin obstruction from accepted m4/Radial.lean"
+      lean: "GeometricFlux.Challenge.no_continuous_extendedProjector_extension"
+      module: "Solution"
+      status: "proved"
+      note: "No total matrix-valued map agreeing with the normalized projector off the origin can be continuous at zero."
+    - source: "Auxiliary origin obstruction from accepted m4/Radial.lean"
+      lean: "GeometricFlux.Challenge.not_continuousAt_extendedProjector_zero"
+      module: "Solution"
+      status: "proved"
+      note: "Specializes non-extension to the canonical total normalization; its conventional origin value and zero fderiv do not imply regularity."
+
+acknowledgements: >-
+  Lean 4 and Mathlib; the PalomarRegistry template, Comparator and bundled
+  independent kernels; the Ultramath smxrvlgzf contributors and independent
+  m2 auditor; the smxs3fjag curation contributors; and Jeromie Beasley for the
+  source research direction, authorship and maintenance.

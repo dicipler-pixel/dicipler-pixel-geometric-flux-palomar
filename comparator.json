@@ -1,0 +1,38 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "GeometricFlux.Challenge.general_projector_curvature",
+    "GeometricFlux.Challenge.spherical_curvature",
+    "GeometricFlux.Challenge.spherical_curvature_from_derivatives",
+    "GeometricFlux.Challenge.sphericalFlux_curvatureDensity",
+    "GeometricFlux.Challenge.normalizedFlux_curvatureDensity",
+    "GeometricFlux.Challenge.south_eq_transition_north",
+    "GeometricFlux.Challenge.sigma_mulVec_north",
+    "GeometricFlux.Challenge.sigma_mulVec_south",
+    "GeometricFlux.Challenge.north_normalized",
+    "GeometricFlux.Challenge.south_normalized",
+    "GeometricFlux.Challenge.connection_north",
+    "GeometricFlux.Challenge.connection_south",
+    "GeometricFlux.Challenge.connection_north_sub_south",
+    "GeometricFlux.Challenge.windingNumber_transitionAngleLoop",
+    "GeometricFlux.Challenge.homeomorphCircle_transitionAngleLoop",
+    "GeometricFlux.Challenge.scalarBundle_coordChange_apply",
+    "GeometricFlux.Challenge.twoOpenCircleBundle_coordChange",
+    "GeometricFlux.Challenge.differentiable_idempotent_tangent",
+    "GeometricFlux.Challenge.trace_eq_zero_of_idempotent_tangent",
+    "GeometricFlux.Challenge.extendedCurvature_smul_of_pos",
+    "GeometricFlux.Challenge.no_continuous_extendedProjector_extension",
+    "GeometricFlux.Challenge.not_continuousAt_extendedProjector_zero"
+  ],
+  "definition_names": [
+    "GeometricFlux.Challenge.scalarBundle",
+    "GeometricFlux.Challenge.twoOpenCircleBundle"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
