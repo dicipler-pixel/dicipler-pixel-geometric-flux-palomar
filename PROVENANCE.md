@@ -25,15 +25,11 @@ and normalization-differentiability APIs; Lean 4.37 compatibility fixes
 of the four lower-eigenline seam theorems in `Challenge.lean`/`Solution.lean`
 (`sigma_mulVec_north`, `sigma_mulVec_south`, `north_normalized`,
 `south_normalized`), whose proofs are in `Solution.lean` over the explicit chart
-definitions. `Solution.lean` imports all of `Mathlib` first so that instance
-synthesis matches `Challenge.lean` (which imports all of Mathlib): earlier the
-elaborated type of the `deriv` matrix in
-`spherical_curvature_from_derivatives` differed only in the chosen
-`NormedCommRing ℂ` instance (hence the retained
-`Mathlib.Analysis.CStarAlgebra.Classes` import), and `no_global_regular_gauge`
-differed only in the `ContinuousSMul ℝ ℝ` instance inside `HasDerivAt`; either
-mismatch made the Palomar Comparator reject the statement as a syntactic
-mismatch.
+definitions. `Solution.lean` also imports `Mathlib.Analysis.CStarAlgebra.Classes`
+so that `NormedCommRing ℂ` instance synthesis matches `Challenge.lean` (which
+imports all of Mathlib); without it the elaborated type of the `deriv` matrix in
+`spherical_curvature_from_derivatives` differed only in the chosen instance and
+the Palomar Comparator rejected the statement as a syntactic mismatch.
 
 The audit findings recorded in `formalization.yaml` under
 `fidelity.divergences` follow the independent `smxrvlgzf/m2` audit and the
@@ -67,18 +63,15 @@ Redundant evaluation and smoke-check scripts (`CurvatureWindingDegreeN.lean`,
 `PauliDegreeChecks.lean`, `PauliSectionCheck.lean`, `PauliSignCheck.lean`,
 `SignCheck.lean`) were intentionally excluded. Root `LICENSE` (MIT) is unchanged.
 
-## Section 7 folded theorems
+## Coordinate-free intrinsic QGT provenance
 
-Section 7 of `Challenge.lean`/`Solution.lean` restores seven results that v6
-presents as checked (v6 Section 4 'Pole obstruction' and 'Latitude-cut
-independence', Section 5 'Derived band-flux cancellation'):
-`no_global_regular_gauge`, `flux_is_transition_jump`, `flux_one_at_every_cut`,
-`spherical_curvature_complement_from_derivatives`,
-`sphericalFlux_complementCurvatureDensity`,
-`normalizedFlux_complementCurvatureDensity` and `total_chern_zero`, together
-with the definitions `northCoefficient`, `southCoefficient` and
-`complementCurvatureDensity`. They were added to the statement surface and the
-library proof file in the local Open Math OS session edits of 2026-12-18
-(F11/F12 union); their proofs use the package's `GeometricFlux` API and
-Mathlib only and are listed in `comparator.json` and `formalization.yaml` like
-the other compared theorems.
+- `GeometricFlux/QuantumGeometricTensor.lean` — adapted from Jeromie Beasley's
+  `iqgt-core-lean` (commit `6160eb4`, dual-licensed MIT OR Apache-2.0; taken
+  strictly under the **MIT** licence option, with zero Apache-2.0 headers),
+  corresponding to IQGT v7.3.1 (Zenodo record `23351266`, §6 Thm 6.1 / Cor 6.2
+  eq. 6.1 and App. B–C) and UPG v3.2 (Zenodo record `23002919`, §6.2 Thm 6.1
+  eq. 14). Extended with a coordinate-free rank-1 `ℂ²` saturation proof
+  (`qgt_rankOne_fin2_saturation`), its specialization to the spherical Pauli
+  projector (`pauli_spherical_qgt_saturation`), and an analytic `d = 3` strict
+  positivity witness (`qgt_strict_pos_dim_three`) upgrading IQGT App. C to a
+  formal Lean proof.

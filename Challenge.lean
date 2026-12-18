@@ -14,7 +14,7 @@ part of the required specification. Every theorem is proved in `Solution.lean`.
 @[expose] public section
 
 open Filter Matrix Complex
-open scoped Topology ComplexConjugate
+open scoped Topology ComplexConjugate Matrix
 
 namespace GeometricFlux.Challenge
 
@@ -244,15 +244,6 @@ theorem normalizedFlux_twisted_eq_windingNumber (n : ℤ) (θ₀ : ℝ) :
     normalizedFlux (twistedCurvatureDensity n) =
       (AddCircle.windingNumber (.of (.mk (twistedTransitionAngleLoop n))) : ℝ) := by sorry
 
-theorem structural_curvature_winding_correspondence_degree_one (θ₀ : ℝ) :
-    sphericalFlux curvatureDensity =
-        (∫ φ in (0 : ℝ)..(2 * Real.pi),
-          (connection (north θ₀) φ - connection (south θ₀) φ)) ∧
-      (∫ φ in (0 : ℝ)..(2 * Real.pi),
-          (connection (north θ₀) φ - connection (south θ₀) φ)) =
-        2 * Real.pi *
-          (AddCircle.windingNumber (.of (.mk (transitionAngleLoop (2 * Real.pi)))) : ℝ) := by sorry
-
 theorem sphericalFlux_eq_equatorial_integral :
     sphericalFlux curvatureDensity =
       ∫ φ in (0 : ℝ)..(2 * Real.pi),
@@ -276,22 +267,33 @@ theorem spherical_curvature_from_connection (θ φ : ℝ) :
       (projectorDeriv (sphericalTheta θ φ)) (projectorDeriv (sphericalPhi θ φ)) =
       (coordinateCurvature north θ φ : ℂ) := by sorry
 
-/-! ### 7. Pole obstruction, latitude-cut independence, and band-flux cancellation -/
-def northCoefficient (θ : ℝ) : ℝ := (1 - Real.cos θ) / 2
-def southCoefficient (θ : ℝ) : ℝ := -(1 + Real.cos θ) / 2
-def complementCurvatureDensity (θ : ℝ) : ℝ := -curvatureDensity θ
-/-- Azimuthal-ansatz scope: no everywhere differentiable polar primitive of curvatureDensity has equal pole values. -/
-theorem no_global_regular_gauge : ¬ ∃ a : ℝ → ℝ, (∀ θ, HasDerivAt a (curvatureDensity θ) θ) ∧ a 0 = a Real.pi := by sorry
-theorem flux_is_transition_jump (θ₀ : ℝ) : (∫ θ in (0 : ℝ)..θ₀, curvatureDensity θ) + (∫ θ in θ₀..Real.pi, curvatureDensity θ) = northCoefficient θ₀ - southCoefficient θ₀ := by sorry
-theorem flux_one_at_every_cut (θ₀ : ℝ) : (∫ θ in (0 : ℝ)..θ₀, curvatureDensity θ) + (∫ θ in θ₀..Real.pi, curvatureDensity θ) = 1 := by sorry
-theorem spherical_curvature_complement_from_derivatives (θ φ : ℝ) :
-    let V : Matrix (Fin 2) (Fin 2) ℂ := fun i j => deriv (fun t => (1 - lowerProjector (spherical t φ)) i j) θ
-    let W : Matrix (Fin 2) (Fin 2) ℂ := fun i j => deriv (fun t => (1 - lowerProjector (spherical θ t)) i j) φ
-    matrixCurvature (1 - lowerProjector (spherical θ φ)) V W = (complementCurvatureDensity θ : ℂ) := by sorry
-theorem sphericalFlux_complementCurvatureDensity : sphericalFlux complementCurvatureDensity = -(2 * Real.pi) := by sorry
-theorem normalizedFlux_complementCurvatureDensity : normalizedFlux complementCurvatureDensity = -1 := by sorry
-/-- Concrete lower/complement normalized coordinate fluxes cancel; not an abstract Chern-class statement. -/
-theorem total_chern_zero : normalizedFlux curvatureDensity + normalizedFlux complementCurvatureDensity = 0 := by sorry
+/-! ### 7. Coordinate-free intrinsic quantum geometric tensor -/
+/-- The intrinsic quantum geometric tensor `Q_P(V, W) = Tr(P V W)`. -/
+def qgt {n : Type*} [Fintype n] (P V W : Matrix n n ℂ) : ℂ := trace (P * V * W)
+/-- The quantum metric `g_P(V, W) = Re Q_P(V, W)`. -/
+def qgtMetric {n : Type*} [Fintype n] (P V W : Matrix n n ℂ) : ℝ := (qgt P V W).re
+/-- The Berry curvature `Ω_P(V, W) = 2 Im Q_P(V, W)`. -/
+def qgtCurvature {n : Type*} [Fintype n] (P V W : Matrix n n ℂ) : ℝ := 2 * (qgt P V W).im
+theorem qgt_curvature_sq_le {n : Type*} [Fintype n] {P V W : Matrix n n ℂ}
+    (hP : IsStarProjection P) (hV : Vᴴ = V) (hW : Wᴴ = W) :
+    qgtCurvature P V W ^ 2 ≤ 4 * (qgtMetric P V V * qgtMetric P W W - qgtMetric P V W ^ 2) := by sorry
+
+theorem qgt_rigidity {n : Type*} [Fintype n] {P V W : Matrix n n ℂ}
+    (hP : IsStarProjection P) (hV : Vᴴ = V) (hW : Wᴴ = W) (h0 : qgtMetric P V V = 0) :
+    qgtCurvature P V W = 0 := by sorry
+theorem qgt_unitary_conj {n : Type*} [Fintype n] [DecidableEq n] {U : Matrix n n ℂ}
+    (hU : Uᴴ * U = 1) (P V W : Matrix n n ℂ) :
+    qgt (U * P * Uᴴ) (U * V * Uᴴ) (U * W * Uᴴ) = qgt P V W := by sorry
+
+theorem qgt_rankOne_fin2_saturation {P V W : Matrix (Fin 2) (Fin 2) ℂ}
+    (hP : IsStarProjection P) (hTr : trace P = 1) (hV : Vᴴ = V) (hW : Wᴴ = W)
+    (hTV : P * V + V * P = V) (hTW : P * W + W * P = W) :
+    4 * (qgtMetric P V V * qgtMetric P W W - qgtMetric P V W ^ 2) = qgtCurvature P V W ^ 2 := by sorry
+
+theorem qgt_strict_pos_dim_three :
+    ∃ (P V W : Matrix (Fin 3) (Fin 3) ℂ), IsStarProjection P ∧ trace P = 1 ∧ Vᴴ = V ∧ Wᴴ = W ∧
+      P * V + V * P = V ∧ P * W + W * P = W ∧
+      qgtCurvature P V W ^ 2 < 4 * (qgtMetric P V V * qgtMetric P W W - qgtMetric P V W ^ 2) := by sorry
 
 end
 

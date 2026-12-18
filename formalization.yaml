@@ -23,7 +23,14 @@ project:
     layered structural curvature--winding correspondence (all-degree two-cap
     FTC pullback, two-hemisphere Stokes, general Hilbert-space gauge-lift
     winding, coordinate Cartan dA = F, Bloch-sphere tangent area/nondegeneracy,
-    and a sharpness audit). The explicit chart
+    and a sharpness audit). A coordinate-free quantum geometric tensor
+    development, Q_P(V, W) = Tr(P V W), proves for every orthogonal
+    projector in arbitrary finite dimension the bound Ω² ≤ 4 (g_VV g_WW −
+    g_VW²), metric rigidity (g(V, V) = 0 implies Ω(V, W) = 0), and
+    invariance under unitary conjugation of the frame; it proves exact
+    saturation 4 (g_VV g_WW − g_VW²) = Ω² for every rank-1 orthogonal
+    projector in ℂ² and every Hermitian tangent pair, and gives an explicit
+    rank-1 witness in ℂ³ with Ω² < 4 (g_VV g_WW − g_VW²). The explicit chart
     functions are not themselves identified with a smooth eigenline bundle or
     an abstract first Chern class, and no physical electromagnetic field or
     magnetic particle is constructed.
@@ -89,6 +96,41 @@ sources:
     type: "paper"
     location: "Comm. Math. Phys. 76, 289–301 (1980)"
     relationship: "background"
+  - title: "Intrinsic Quantum Geometric Tensor on the Grassmannian and Spectral Lower Bounds on Dissipation (IQGT version 7.3.1)"
+    authors:
+      - "Jeromie Beasley"
+    id: "https://zenodo.org/records/23351266"
+    type: "paper"
+    location: "IQGT version 7.3.1, Zenodo record 23351266 (13 October 2026), §6 and Appendices B–C"
+    relationship: "formalizes"
+    note: >-
+      Source of the coordinate-free quantum geometric tensor results: the
+      Gram/Bogomolny bound Ω² ≤ 4 det g, metric rigidity, and unitary frame
+      invariance (§6), the rank-1 ℂ² saturation (Appendix B), and the d = 3
+      strict-positivity case (Appendix C, there a numerical check, here an
+      analytic Lean proof).
+    license: "CC-BY-4.0"
+    author_endorsement: "participated"
+  - title: "Universal Projector Geometry from Electrical Measurements: A Coordinate-Free Framework for Transport, Persistence, and Emergent Structure (UPG version 3.2)"
+    authors:
+      - "Jeromie Beasley"
+    id: "https://zenodo.org/records/23002919"
+    type: "paper"
+    location: "UPG version 3.2, Zenodo record 23002919 (27 September 2026), §6.2 Theorem 6.1, equation 14"
+    relationship: "formalizes"
+    note: "States the coordinate-free projector bound Ω² ≤ 4 det g formalized by qgt_curvature_sq_le."
+    license: "CC-BY-4.0"
+    author_endorsement: "participated"
+
+related_formalizations:
+  - id: "https://github.com/dicipler-pixel/iqgt-core-lean/tree/6160eb4e4697588084d004cfac8388bf9f9f1839"
+    relationship: "adapts"
+    note: >-
+      Earlier Lean formalization by Jeromie Beasley of the coordinate-free
+      quantum geometric tensor results (dual-licensed MIT OR Apache-2.0; reused
+      here under the MIT option). GeometricFlux/QuantumGeometricTensor.lean
+      adapts its proofs and adds the coordinate-free rank-1 ℂ² saturation and
+      the analytic d = 3 strict-positivity witness.
 
 status:
   scope: >-
@@ -99,14 +141,18 @@ status:
     explicit north/south sections, e^{iφ} transition, Berry gauge difference
     1, and AddCircle.windingNumber = 1; (4) generic scalar-cocycle clutching
     through VectorBundleCore.ofScalar and ofTwoOpenCircle, plus the
-    differentiable idempotent identities D P + P D = D and trace D = 0;
+    differentiable idempotent identities D P + P D = D and trace D = 0; and
     (5) positive-dilation degree −2 curvature scaling and non-existence of a
-    continuous extension at the origin; (6) the structural degree-n
-    curvature--winding correspondence, two-hemisphere rectangle Stokes, the
-    Hilbert-space gauge-lift winding law, and the coordinate Cartan identity
-    dA = F; and (7) the pole obstruction for scalar primitives, latitude-cut
-    independence, and complementary-band curvature/flux cancellation. The
-    scalar-cocycle theorem is an
+    continuous extension at the origin; (6) the structural curvature--winding
+    upgrade: the all-degree two-cap FTC correspondence between pulled-back
+    spherical flux, the chart connection jump, and the intrinsic AddCircle
+    winding number (including normalized degree-n flux = winding number),
+    the equatorial connection-jump formula from two-hemisphere Stokes, the
+    general Hilbert-space gauge-lift winding law, and the coordinate Cartan
+    identity dA = F; and (7) the coordinate-free quantum geometric tensor in
+    arbitrary finite dimension: Ω² ≤ 4 (g_VV g_WW − g_VW²), metric rigidity,
+    unitary frame invariance, exact rank-1 ℂ² saturation, and an explicit
+    rank-1 d = 3 witness with Ω² < 4 (g_VV g_WW − g_VW²). The scalar-cocycle theorem is an
     abstract clutching API, not a proof that the concrete north/south spinors
     form that cocycle's geometric bundle. The plain uN and uS chart functions
     are explicit two-chart data, not themselves a smooth eigenline bundle. The
@@ -244,11 +290,6 @@ status:
       sorry_count: 0
       axioms: ["propext", "Quot.sound", "Classical.choice"]
       comparator_config: "comparator.json"
-    - declaration: "GeometricFlux.Challenge.structural_curvature_winding_correspondence_degree_one"
-      file: "Solution.lean"
-      sorry_count: 0
-      axioms: ["propext", "Quot.sound", "Classical.choice"]
-      comparator_config: "comparator.json"
     - declaration: "GeometricFlux.Challenge.sphericalFlux_eq_equatorial_integral"
       file: "Solution.lean"
       sorry_count: 0
@@ -264,37 +305,27 @@ status:
       sorry_count: 0
       axioms: ["propext", "Quot.sound", "Classical.choice"]
       comparator_config: "comparator.json"
-    - declaration: "GeometricFlux.Challenge.no_global_regular_gauge"
+    - declaration: "GeometricFlux.Challenge.qgt_curvature_sq_le"
       file: "Solution.lean"
       sorry_count: 0
       axioms: ["propext", "Quot.sound", "Classical.choice"]
       comparator_config: "comparator.json"
-    - declaration: "GeometricFlux.Challenge.flux_is_transition_jump"
+    - declaration: "GeometricFlux.Challenge.qgt_rigidity"
       file: "Solution.lean"
       sorry_count: 0
       axioms: ["propext", "Quot.sound", "Classical.choice"]
       comparator_config: "comparator.json"
-    - declaration: "GeometricFlux.Challenge.flux_one_at_every_cut"
+    - declaration: "GeometricFlux.Challenge.qgt_unitary_conj"
       file: "Solution.lean"
       sorry_count: 0
       axioms: ["propext", "Quot.sound", "Classical.choice"]
       comparator_config: "comparator.json"
-    - declaration: "GeometricFlux.Challenge.spherical_curvature_complement_from_derivatives"
+    - declaration: "GeometricFlux.Challenge.qgt_rankOne_fin2_saturation"
       file: "Solution.lean"
       sorry_count: 0
       axioms: ["propext", "Quot.sound", "Classical.choice"]
       comparator_config: "comparator.json"
-    - declaration: "GeometricFlux.Challenge.sphericalFlux_complementCurvatureDensity"
-      file: "Solution.lean"
-      sorry_count: 0
-      axioms: ["propext", "Quot.sound", "Classical.choice"]
-      comparator_config: "comparator.json"
-    - declaration: "GeometricFlux.Challenge.normalizedFlux_complementCurvatureDensity"
-      file: "Solution.lean"
-      sorry_count: 0
-      axioms: ["propext", "Quot.sound", "Classical.choice"]
-      comparator_config: "comparator.json"
-    - declaration: "GeometricFlux.Challenge.total_chern_zero"
+    - declaration: "GeometricFlux.Challenge.qgt_strict_pos_dim_three"
       file: "Solution.lean"
       sorry_count: 0
       axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -438,14 +469,18 @@ review:
     the project-level status.axioms value records these same three standard
     axioms. Palomar curation
     performs Lean 4.37.0 port checks and metadata/source validation. Local
-    assembly verification recorded: `lake build` exits 0 with only the 37
-    deliberate Challenge `sorry` warnings; `lake build GeometricFlux Solution
-    --wfail` exits 0 with no diagnostics; and `#print axioms` on all 35 compared
-    theorems and both definition holes reports exactly propext, Quot.sound and
-    Classical.choice. The Palomar Comparator was run locally against the
-    Palomar harness (con-ron, nanoda and Lean default kernels) and reported
-    "Your solution is okay!"; the helper script used for that local run is not
-    shipped in this repository. Comparator checks the types and axioms of
+    assembly verification recorded: `lake build` exits 0 with only the 34
+    deliberate Challenge `sorry` warnings (32 compared theorems and 2
+    definition holes); `lake build GeometricFlux Solution
+    --wfail` exits 0 with no diagnostics; and `#print axioms` on all 32 compared
+    theorems and both definition holes (34 comparator declarations) reports
+    exactly propext, Quot.sound and
+    Classical.choice. The Lean 4.37.0 Comparator was run locally on this
+    package: `lake comparator --config comparator.json` (nanoda and Lean
+    default kernels) and `lake comparator --config comparator_paranoid.json
+    --paranoid` on a copy of comparator.json without `enable_nanoda` (Lean
+    paranoid, lean4lean, nanoda, con-leche and con-ron kernels) both exited 0
+    and reported "Your solution is okay!". Comparator checks the types and axioms of
     definition holes, but not whether their supplied bodies have the intended
     mathematical values; those bodies therefore also require
     source/specification review. The v6 draft states that it has not been
@@ -577,11 +612,6 @@ alignment:
       module: "Solution"
       status: "proved"
       note: "Normalized pulled-back degree-n curvature equals the intrinsic AddCircle winding number via the structural two-cap correspondence rather than independent numeral evaluation."
-    - source: "Layered structural upgrade from accepted smxste0l2/m1 (AllDegreeCorrespondence.lean)"
-      lean: "GeometricFlux.Challenge.structural_curvature_winding_correspondence_degree_one"
-      module: "Solution"
-      status: "proved"
-      note: "Specializes the arbitrary-latitude structural correspondence to degree n = 1 for the originally selected north/south Pauli data."
     - source: "Layered structural upgrade from accepted smxstd0pl/m1 (CylinderStokes.lean)"
       lean: "GeometricFlux.Challenge.sphericalFlux_eq_equatorial_integral"
       module: "Solution"
@@ -598,45 +628,34 @@ alignment:
       status: "proved"
       note: "Identifies the spherical Pauli projector curvature with the coordinate exterior derivative ∂θ Aφ − ∂φ Aθ of the northern Berry connection."
 
-    - source: "V6 Section 4, Subsection 'Pole obstruction' (thm:pole); Lean name no_global_regular_gauge"
-      lean: "GeometricFlux.Challenge.no_global_regular_gauge"
+    - source: "IQGT v7.3.1 (Zenodo 23351266, §6 Thm 6.1 / Cor 6.2 eq. 6.1) & UPG v3.2 (Zenodo 23002919, §6.2 Thm 6.1 eq. 14); iqgt-core-lean@6160eb4 (MIT)"
+      lean: "GeometricFlux.Challenge.qgt_curvature_sq_le"
       module: "Solution"
       status: "proved"
-      note: "No real primitive of curvatureDensity takes equal values at 0 and pi; the statement quantifies over real functions, not smooth one-forms on the sphere."
-    - source: "V6 Section 4, Subsection 'Latitude-cut independence' (thm:cut), Eq. (eq:cut)"
-      lean: "GeometricFlux.Challenge.flux_is_transition_jump"
+      note: "Coordinate-free Gram / Bogomolny bound Ω² ≤ 4 (g_VV g_WW - g_VW²) on any orthogonal projector in arbitrary finite dimension."
+    - source: "IQGT v7.3.1 (Zenodo 23351266, §6) & iqgt-core-lean@6160eb4 (MIT)"
+      lean: "GeometricFlux.Challenge.qgt_rigidity"
       module: "Solution"
       status: "proved"
-      note: "The split polar integral over [0, theta0] and [theta0, pi] equals the north-minus-south coefficient jump at every real cut theta0."
-    - source: "V6 Section 4, Subsection 'Latitude-cut independence' (thm:cut)"
-      lean: "GeometricFlux.Challenge.flux_one_at_every_cut"
+      note: "Rigidity in arbitrary finite dimension: vanishing quantum metric g(V,V) = 0 forces vanishing Berry curvature Ω(V,W) = 0."
+    - source: "IQGT v7.3.1 (Zenodo 23351266, §6) & iqgt-core-lean@6160eb4 (MIT)"
+      lean: "GeometricFlux.Challenge.qgt_unitary_conj"
       module: "Solution"
       status: "proved"
-      note: "The same split polar integral equals 1 at every real cut theta0; outside [0, pi] it is an oriented interval-integral identity."
-    - source: "V6 Section 5, Theorem 'Derived band-flux cancellation' (thm:bands)"
-      lean: "GeometricFlux.Challenge.spherical_curvature_complement_from_derivatives"
+      note: "Unitary frame invariance of the intrinsic quantum geometric tensor Q_P(V,W) = Tr(PVW) under U P Uᴴ."
+    - source: "IQGT v7.3.1 (Zenodo 23351266, App. B eq. B.1–B.2) & iqgt-core-lean@6160eb4 (MIT)"
+      lean: "GeometricFlux.Challenge.qgt_rankOne_fin2_saturation"
       module: "Solution"
       status: "proved"
-      note: "Builds the complementary-band curvature from actual entrywise derivatives of 1 - P and obtains -sin(theta)/2."
-    - source: "V6 Section 5, Theorem 'Derived band-flux cancellation' (thm:bands)"
-      lean: "GeometricFlux.Challenge.sphericalFlux_complementCurvatureDensity"
+      note: "Coordinate-free exact conformal saturation 4 det g = Ω² for every rank-1 orthogonal projector in ℂ² and every pair of Hermitian tangents."
+    - source: "IQGT v7.3.1 (Zenodo 23351266, App. C, upgraded from numerical check to analytic proof)"
+      lean: "GeometricFlux.Challenge.qgt_strict_pos_dim_three"
       module: "Solution"
       status: "proved"
-      note: "Oriented polar integral of the complementary curvature density equals -2*pi."
-    - source: "V6 Section 5, Theorem 'Derived band-flux cancellation' (thm:bands)"
-      lean: "GeometricFlux.Challenge.normalizedFlux_complementCurvatureDensity"
-      module: "Solution"
-      status: "proved"
-      note: "Normalized complementary coordinate flux equals -1."
-    - source: "V6 Section 5, Theorem 'Derived band-flux cancellation' (thm:bands); historical name retained"
-      lean: "GeometricFlux.Challenge.total_chern_zero"
-      module: "Solution"
-      status: "proved"
-      note: "Sum of the two normalized real fluxes is zero; as v6 states, this is not a theorem about a constructed Chern-class object."
+      note: "Explicit rank-1 strict-positivity witness in d = 3: a rank-1 orthogonal projector in ℂ³ with Hermitian tangent data satisfying Ω² < 4 (g_VV g_WW − g_VW²). Together with qgt_rankOne_fin2_saturation, which gives equality for every rank-1 orthogonal projector in d = 2, this shows that strict inequality cannot hold for all dimensions and already occurs at d = 3."
 
 acknowledgements: >-
   Lean 4 and Mathlib; the PalomarRegistry template, Comparator and bundled
   independent kernels; the Ultramath smxrvlgzf contributors and independent
-  m2 auditor; the smxs3fjag curation contributors; the smxstd0pl, smxste0l2
-  and smxsu84si structural-upgrade contributors; and Jeromie Beasley for the
+  m2 auditor; the smxs3fjag curation contributors; and Jeromie Beasley for the
   source research direction, authorship and maintenance.

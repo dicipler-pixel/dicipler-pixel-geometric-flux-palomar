@@ -12,6 +12,7 @@ public import GeometricFlux.Idempotent
 public import GeometricFlux.Idempotent.Examples
 public import GeometricFlux.Pauli
 public import GeometricFlux.PauliEigenline
+public import GeometricFlux.QuantumGeometricTensor
 public import GeometricFlux.Radial
 public import GeometricFlux.ScalarCocycle
 public import GeometricFlux.SphericalAnalysis
